@@ -84,7 +84,5 @@ This project is developed for educational purposes only.
 ## 🙏 Acknowledgment
 I would like to thank my faculty and institution for their guidance and support in completing this project.
 
----
-
-
-## 📂 Project Structure
+Netlify Live Project:
+https://hostelfoodwastemonitoringsystem3.netlify.app/
