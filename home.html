@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Food Waste Monitoring</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <div class="navbar">
+        <h2>Hostel Food Waste Monitoring System</h2>
+        <div class="nav-right">
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </div>
+
+    <!-- Secondary Navigation -->
+    <div class="subnav">
+        <button class="tab-btn active" data-target="meal-registration">Meal Registration</button>
+        <button class="tab-btn" data-target="kitchen-dashboard">Kitchen Dashboard</button>
+        <button class="tab-btn" data-target="wastage-entry">Food Wastage Entry</button>
+        <button class="tab-btn" data-target="reports">Analytics & Reports</button>
+        <button class="tab-btn" data-target="feedback">Student Feedback</button>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div class="page-container">
+
+        <!-- 1️⃣ Meal Registration Section -->
+        <section id="meal-registration" class="page active">
+            <h3>Student Meal Registration</h3>
+            <p>Mark whether you will eat each meal for the selected date.</p>
+
+            <form id="mealRegForm" class="card">
+                <label>
+                    Date:
+                    <input type="date" id="regDate">
+                </label>
+
+                <div class="checkbox-group">
+                    <label><input type="checkbox" id="regBreakfast"> Breakfast</label>
+                    <label><input type="checkbox" id="regLunch"> Lunch</label>
+                    <label><input type="checkbox" id="regDinner"> Dinner</label>
+                </div>
+
+                <button type="submit">Submit Meal Registration</button>
+            </form>
+
+            <div class="card" id="myRegistrations">
+                <h4>Your Registrations</h4>
+                <ul id="myRegList"></ul>
+            </div>
+        </section>
+
+        <!-- 2️⃣ Kitchen Dashboard Section -->
+        <section id="kitchen-dashboard" class="page">
+            <h3>Kitchen Dashboard</h3>
+            <p>View how many students registered for each meal and suggested quantity.</p>
+
+            <div class="card">
+                <label>
+                    Select Date:
+                    <input type="date" id="dashDate">
+                </label>
+                <button id="refreshDashboardBtn">Refresh Dashboard</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <h4>Breakfast</h4>
+                    <p>Registered Students: <span id="bfCount">0</span></p>
+                    <p>Suggested Quantity: <span id="bfSuggested">0</span> kg</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Lunch</h4>
+                    <p>Registered Students: <span id="lnCount">0</span></p>
+                    <p>Suggested Quantity: <span id="lnSuggested">0</span> kg</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Dinner</h4>
+                    <p>Registered Students: <span id="dnCount">0</span></p>
+                    <p>Suggested Quantity: <span id="dnSuggested">0</span> kg</p>
+                </div>
+            </div>
+
+            <p class="hint">
+                Suggested quantity is based on past average consumption per student (calculated from wastage data).
+            </p>
+        </section>
+
+        <!-- 3️⃣ Food Wastage Entry Section -->
+        <section id="wastage-entry" class="page">
+            <h3>Food Wastage Entry</h3>
+            <p>After a meal, staff can enter food prepared and consumed. Wastage is auto-calculated.</p>
+
+            <form id="wasteForm" class="card">
+                <label>
+                    Date:
+                    <input type="date" id="wasteDate">
+                </label>
+
+                <label>
+                    Meal:
+                    <select id="wasteMeal">
+                        <option value="breakfast">Breakfast</option>
+                        <option value="lunch">Lunch</option>
+                        <option value="dinner">Dinner</option>
+                    </select>
+                </label>
+
+                <label>
+                    Food Prepared (kg):
+                    <input type="number" id="preparedKg" min="0" step="0.1">
+                </label>
+
+                <label>
+                    Food Consumed (kg):
+                    <input type="number" id="consumedKg" min="0" step="0.1">
+                </label>
+
+                <p>Food Wasted: <strong><span id="wastedKg">0</span> kg</strong></p>
+
+                <button type="submit">Save Wastage Record</button>
+            </form>
+
+            <div class="card">
+                <h4>Recent Wastage Records</h4>
+                <ul id="wasteList"></ul>
+            </div>
+        </section>
+
+        <!-- 4️⃣ Analytics & Reports Section -->
+        <section id="reports" class="page">
+            <h3>Analytics & Reports</h3>
+            <p>Overview of food prepared vs wasted for each meal type.</p>
+
+            <div class="card">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Meal</th>
+                            <th>Total Prepared (kg)</th>
+                            <th>Total Wasted (kg)</th>
+                            <th>Waste %</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h4>Visual Waste Comparison (Prepared vs Wasted)</h4>
+                <div id="reportBars"></div>
+            </div>
+        </section>
+
+        <!-- 5️⃣ Feedback Section -->
+        <section id="feedback" class="page">
+            <h3>Student Feedback</h3>
+            <p>Collect ratings and reasons for skipping meals.</p>
+
+            <form id="feedbackForm" class="card">
+                <label>
+                    Date:
+                    <input type="date" id="feedbackDate">
+                </label>
+
+                <label>
+                    Meal:
+                    <select id="feedbackMeal">
+                        <option value="breakfast">Breakfast</option>
+                        <option value="lunch">Lunch</option>
+                        <option value="dinner">Dinner</option>
+                    </select>
+                </label>
+
+                <label>
+                    Rating (1 = Very Bad, 5 = Excellent):
+                    <select id="rating">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3" selected>3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </label>
+
+                <label>
+                    Why did you skip the meal? (if skipped)
+                    <select id="skipReason">
+                        <option value="not_skipped">I did not skip</option>
+                        <option value="not_tasty">Not tasty</option>
+                        <option value="not_hungry">Not hungry</option>
+                        <option value="outside">Eating outside</option>
+                        <option value="others">Others</option>
+                    </select>
+                </label>
+
+                <label>
+                    Other comments:
+                    <textarea id="feedbackComments" rows="3" placeholder="Write your feedback..."></textarea>
+                </label>
+
+                <button type="submit">Submit Feedback</button>
+            </form>
+
+            <div class="card">
+                <h4>Recent Feedback</h4>
+                <ul id="feedbackList"></ul>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

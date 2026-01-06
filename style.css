@@ -1,0 +1,311 @@
+/* ====================================
+   GLOBAL RESET
+==================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ====================================
+   GLOBAL PAGE STYLES
+==================================== */
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+}
+
+/* Inputs & Buttons */
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+button {
+    padding: 10px 16px;
+    background: rgba(0, 128, 128, 0.85);
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+button:hover {
+    background: #006666;
+}
+
+/* ====================================
+   NAVIGATION BAR
+==================================== */
+.navbar {
+    background: teal;
+    color: white;
+    height: 100px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    font-size: 20px;
+}
+
+/* Right side name + logout */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ====================================
+   --- FIXED SUBNAV SECTION ---
+==================================== */
+.subnav {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #e7f3f3 !important;
+    padding: 12px 16px !important;
+    border-bottom: 2px solid #ccc;
+    min-height: 45px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 999 !important;
+}
+
+/* TAB BUTTONS */
+.tab-btn {
+    background: white !important;
+    border-radius: 5px;
+    padding: 10px 16px !important;
+    font-size: 15px;
+    cursor: pointer;
+    display: inline-block !important;
+    width: auto !important;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 5px rgba(0,0,0,0.15) !important;
+    color: black !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.tab-btn:hover {
+    background: #f0f0f0 !important;
+}
+
+/* ACTIVE TAB */
+.tab-btn.active {
+    background: teal !important;
+    color: white !important;
+}
+
+/* ====================================
+   PAGE CONTAINER
+==================================== */
+.page-container {
+    padding: 16px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* ====================================
+   CARDS (box containers)
+==================================== */
+.card {
+    background: white;
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.15);
+}
+
+/* ====================================
+   CHECKBOX GROUP
+==================================== */
+.checkbox-group {
+    display: flex;
+    gap: 20px;
+}
+
+/* ====================================
+   DASHBOARD GRID
+==================================== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.stat-card {
+    background: white;
+    padding: 16px;
+    border-radius: 10px;
+    box-shadow: 0 0 6px rgba(0,0,0,0.1);
+}
+
+/* ====================================
+   REPORT TABLE
+==================================== */
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.report-table th,
+.report-table td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.report-table th {
+    background: #f0f0f0;
+    font-weight: bold;
+}
+
+/* ====================================
+   REPORT BARS
+==================================== */
+#reportBars .bar-row {
+    margin: 10px 0;
+}
+
+#reportBars .label {
+    font-size: 14px;
+}
+
+#reportBars .bar-bg {
+    height: 20px;
+    background: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#reportBars .bar-fill {
+    height: 100%;
+    border-radius: 10px;
+}
+
+#reportBars .bar-fill.prepared {
+    background: #008080;
+}
+
+#reportBars .bar-fill.wasted {
+    background: #cc0000;
+}
+
+/* ====================================
+   TEXTAREA
+==================================== */
+textarea {
+    resize: vertical;
+    width: 100%;
+}
+
+/* ====================================
+   REMOVE ANY ACCIDENTAL CARD AROUND SUBNAV
+==================================== */
+.subnav .card,
+.subnav div.card,
+.subnav section,
+.subnav .stat-card {
+    background: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ====================================
+   AUTH PAGES (LOGIN & REGISTER)
+   ADD THIS AT THE END OF style.css
+==================================== */
+
+.auth-body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #008080, #1e7f7f);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-container {
+    width: 360px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+.auth-container h2 {
+    color: teal;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+.auth-container input:focus {
+    outline: none;
+    border-color: teal;
+}
+
+.auth-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: teal;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.auth-container button:hover {
+    background: #006666;
+}
+
+.hint {
+    display: block;
+    text-align: left;
+    font-size: 12px;
+    color: #777;
+    margin-top: 5px;
+}
+
+.switch-link {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.switch-link a {
+    color: teal;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.switch-link a:hover {
+    text-decoration: underline;
+}
+
